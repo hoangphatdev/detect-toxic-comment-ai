@@ -12,11 +12,13 @@ nltk.download('stopwords', quiet=True)
 df = pd.read_csv("./data/youtoxic_english_1000.csv")
 df.columns = df.columns.str.lower()
 
+# clean text
 def clean_text(text):
     text = text.lower()
     text = re.sub(r'[^a-z\s]', '', text)
     return text
 
+# remote stopwords
 stop_words = set(stopwords.words('english'))
 df['cleaned_text'] = df['text'].apply(clean_text)
 df['cleaned_text'] = df['cleaned_text'].apply(
