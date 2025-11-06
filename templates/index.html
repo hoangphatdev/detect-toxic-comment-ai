@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Toxic Comment Classifier</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f8f9fa;
+    }
+    h1 {
+      color: #333;
+    }
+    form {
+      margin-bottom: 20px;
+    }
+    textarea {
+      width: 100%;
+      height: 100px;
+      padding: 10px;
+      font-size: 16px;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    table {
+      border-collapse: collapse;
+      margin-top: 20px;
+      width: 60%;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1>Toxic Comment Classifier</h1>
+  <form action="/predict" method="POST">
+    <textarea name="comment" placeholder="Nhập bình luận YouTube...">{{ text or '' }}</textarea><br>
+    <button type="submit">Phân loại</button>
+  </form>
+
+  {% if prediction %}
+  <h2>Kết quả phân tích:</h2>
+  <table>
+    <tr><th>Loại bình luận</th><th>Kết quả</th></tr>
+    {% for label, value in prediction.items() %}
+      <tr>
+        <td>{{ label }}</td>
+        <td>{{ "✅ Có" if value else "❌ Không" }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+</body>
+</html>
+

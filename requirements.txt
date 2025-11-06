@@ -1,0 +1,14 @@
+pandas scikit-learn nltk flask joblib
+
+1. Text Preprocessing
+pip install pandas scikit-learn nltk spacy
+
+2. Data Splitting
+pip install scikit-learn
+
+3. Model Training
+pip install scikit-learn joblib
+
+4. Demo App (Flask)
+pip install flask joblib
+
